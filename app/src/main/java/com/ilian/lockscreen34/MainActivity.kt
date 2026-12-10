@@ -43,7 +43,7 @@ class MainActivity : ComponentActivity() {
                         Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
                     )
                 },
-                onToggle = { setEnabled(it) },
+                onToggle = { toggleLock(it) },
                 onTest = {
                     ContextCompat.startForegroundService(
                         this, Intent(this, LockService::class.java).setAction(LockService.ACTION_SHOW)
@@ -61,7 +61,7 @@ class MainActivity : ComponentActivity() {
 
     private fun prefs() = getSharedPreferences("prefs", MODE_PRIVATE)
 
-    private fun setEnabled(on: Boolean) {
+    private fun toggleLock(on: Boolean) {
         enabled = on
         prefs().edit().putBoolean("enabled", on).apply()
         if (on) {
